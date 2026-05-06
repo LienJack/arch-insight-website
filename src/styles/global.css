@@ -157,10 +157,6 @@ a:hover {
   gap: 12px;
 }
 
-.header-actions nav {
-  display: none;
-}
-
 .header-actions nav ul,
 .language-switcher ul,
 .site-footer ul {
@@ -688,10 +684,10 @@ section h2 {
 }
 
 .problem {
-  border-top: 1px solid var(--line);
   background: transparent;
   margin-top: 0;
-  padding-top: 32px;
+  padding-top: 104px;
+  scroll-margin-top: 112px;
 }
 
 .problem h2,
@@ -1273,31 +1269,44 @@ section h2 {
 
 @media (max-width: 780px) {
   :root {
-    --content: min(700px, calc(100vw - 14px));
+    --content: min(700px, calc(100vw - 24px));
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
   }
 
   .site-header {
-    padding-top: 8px;
+    padding-top: 10px;
   }
 
   .nav-shell {
     border-radius: 10px;
-    min-height: 56px;
+    min-height: 54px;
     padding: 8px 10px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
 
   .brand {
-    font-size: 22px;
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 18px;
   }
 
   .brand span:last-child {
-    font-size: 28px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 23px;
   }
 
   .brand-mark {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
   }
 
   .brand-mark svg {
@@ -1307,9 +1316,14 @@ section h2 {
 
   .menu-toggle {
     display: inline-flex;
+    flex: 0 0 auto;
+    margin-left: 0;
+    padding: 7px 12px;
+    white-space: nowrap;
   }
 
   .header-actions {
+    flex: 0 0 100%;
     width: 100%;
     display: none;
     flex-direction: column;
@@ -1331,16 +1345,65 @@ section h2 {
   .language-switcher a,
   .star-cta {
     justify-content: center;
-    font-size: 16px;
-    height: 36px;
+    min-width: 0;
+    padding-inline: 10px;
+    font-size: 15px;
+    height: 38px;
   }
 
   .hero {
-    padding-top: 14px;
+    padding-top: 18px;
+  }
+
+  .hero-copy {
+    min-width: 0;
   }
 
   .eyebrow {
-    font-size: 30px;
+    font-size: 18px;
+  }
+
+  .hero-copy h1 {
+    margin-top: 8px;
+    max-width: 100%;
+    font-size: 32px;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-wrap: balance;
+  }
+
+  .summary {
+    margin-top: 16px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .hero-cta-row {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+
+  .command-box {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .command-box code {
+    width: 100%;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .command-box button {
+    justify-self: stretch;
+    justify-content: center;
   }
 
   .summary,
@@ -1370,8 +1433,17 @@ section h2 {
   .hero-visual {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     min-height: 0;
+    margin-top: 18px;
+  }
+
+  .hero-copy[data-reveal],
+  .hero-visual[data-reveal],
+  .hero-cta-row[data-reveal],
+  .next-section-hint[data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 
   .floating-card {
@@ -1391,8 +1463,12 @@ section h2 {
     right: auto;
     bottom: auto;
     font-size: 14px;
-    padding: 8px 10px;
-    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+
+  .evidence-path div {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 
   .typing-path {
@@ -1401,16 +1477,29 @@ section h2 {
 
   .mascot-wrap {
     order: -1;
-    width: min(320px, 86vw);
-    margin: 8px auto 0;
+    width: min(260px, 72vw);
+    margin: 0 auto;
   }
 
-  section h2,
+  section {
+    padding: 30px 0;
+  }
+
+  section h2 {
+    font-size: 32px;
+    line-height: 1.16;
+  }
+
   .paper-card h3,
   .method-card h3,
   .output-card h3,
   .flow-box p {
     font-size: 18px;
+  }
+
+  .problem {
+    padding-top: 78px;
+    scroll-margin-top: 92px;
   }
 
   .problem .card-grid,
@@ -1445,6 +1534,48 @@ section h2 {
 
   .cta-mascot {
     width: min(230px, 72vw);
+  }
+}
+
+@media (max-width: 430px) {
+  :root {
+    --content: min(100vw - 20px, 410px);
+  }
+
+  .brand span:last-child {
+    font-size: 21px;
+  }
+
+  .menu-toggle {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+
+  .header-actions nav ul,
+  .language-switcher ul {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy h1 {
+    font-size: 30px;
+  }
+
+  .summary {
+    font-size: 15px;
+  }
+
+  .command-box code,
+  .typing-path {
+    font-size: 14px;
+  }
+
+  .badge-row li {
+    flex: 1 1 calc(50% - 8px);
+    justify-content: center;
+  }
+
+  .platform .badge-row {
+    align-items: stretch;
   }
 }
 
