@@ -1,14 +1,8 @@
 ---
+import LandingPage from '@/components/LandingPage.astro';
+import { landingByLocale } from '@/data';
+import { defaultLocale } from '@/i18n/config';
+
+const content = landingByLocale[defaultLocale];
 ---
-<!doctype html>
-<html lang="zh">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta http-equiv="refresh" content="0; url=/zh/" />
-    <title>arch-insight</title>
-  </head>
-  <body>
-    <p>Redirecting to <a href="/zh/">/zh/</a>...</p>
-  </body>
-</html>
+<LandingPage locale={defaultLocale} content={content} canonicalPath="/" />

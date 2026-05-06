@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { locale, meta, canonicalPath = '' } = Astro.props;
-const site = Astro.site ?? new URL('https://arch-insight.dev');
+const site = Astro.site ?? new URL('https://arch-insight.lienjack.com');
 const canonical = new URL(canonicalPath, site).toString();
 const ui = landingByLocale[locale].ui;
 ---
