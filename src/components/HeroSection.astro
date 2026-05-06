@@ -1,0 +1,122 @@
+---
+import BrandIcon from '@/components/BrandIcon.astro';
+import CodeCommand from '@/components/CodeCommand.astro';
+import Icon from '@/components/Icon.astro';
+import MascotVisual from '@/components/MascotVisual.astro';
+import type { LandingContent } from '@/data/types';
+
+interface Props {
+  content: LandingContent;
+}
+
+const { content } = Astro.props;
+const visual = content.hero.visual;
+---
+<section class="hero" id="hero">
+  <div class="container hero-layout">
+    <div class="hero-copy" data-reveal>
+      <p class="eyebrow">{content.brand.eyebrow}</p>
+      <h1>{content.hero.headline}</h1>
+      <p class="summary">{content.hero.summary}</p>
+
+      <div class="hero-cta-row" data-reveal>
+        <button
+          class="btn btn-primary"
+          type="button"
+          data-command-trigger={content.hero.command}
+          data-copying={content.ui.copying}
+          data-copied={content.ui.copied}
+          data-copy-failed={content.ui.copyFailed}
+        >
+          <Icon name="download" />
+          {content.hero.primaryCta.label}
+        </button>
+        <a class="btn btn-subtle" href={content.hero.secondaryCta.href} target={content.hero.secondaryCta.external ? '_blank' : undefined} rel={content.hero.secondaryCta.external ? 'noreferrer' : undefined}>
+          <BrandIcon name="github" />
+          {content.hero.secondaryCta.label}
+        </a>
+      </div>
+
+      <CodeCommand command={content.hero.command} label={content.hero.commandLabel} ui={content.ui} />
+      <a class="next-section-hint" href="#problem" data-reveal>{content.ui.nextSection}</a>
+    </div>
+
+    <div class="hero-visual" aria-label={content.ui.heroVisual} data-scroll-scene data-reveal>
+      <article class="floating-card card-core">
+        <p class="floating-title">{content.hero.cards[0]?.title}</p>
+        {visual.coreSnippetLines.map((line) => (
+          <p>{line}</p>
+        ))}
+        <small>{visual.coreSnippetPath}</small>
+      </article>
+
+      <article class="floating-card card-report">
+        <p class="floating-title">{content.hero.cards[1]?.title}</p>
+        <ul>
+          {visual.reportBullets.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <div class="progress">
+          <span></span>
+          <strong>{visual.reportScore}</strong>
+        </div>
+      </article>
+
+      <article class="floating-card card-tradeoff">
+        <p class="floating-title">
+          <Icon name="tradeoff" />
+          {content.hero.cards[2]?.title}
+        </p>
+        {visual.tradeoffLines.map((line) => (
+          <p>{line}</p>
+        ))}
+      </article>
+
+      <article class="floating-card card-evidence">
+        <p class="floating-title">{content.hero.cards[3]?.title}</p>
+        <small>{visual.evidenceRef}</small>
+        <svg class="evidence-graph" viewBox="0 0 190 88" aria-hidden="true" focusable="false">
+          <g class="graph-muted" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 13h50v21H13z" />
+            <path d="M13 56h34v17H13z" />
+            <path d="M90 13h86v60H90z" />
+            <path d="M39 34v22M63 24h27M47 46h43M101 24h63M101 48h40M176 24v49" />
+          </g>
+          <g class="graph-mainline" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M122 13v36" />
+            <path d="M122 49h24" />
+            <path d="M146 49v15" />
+            <path d="M146 64l15 9" />
+          </g>
+          <g class="graph-dots">
+            <circle cx="39" cy="24" r="4.8" />
+            <circle cx="39" cy="56" r="4.8" />
+            <circle cx="63" cy="24" r="4.8" />
+            <circle cx="47" cy="46" r="4.8" />
+            <circle cx="90" cy="24" r="4.8" />
+            <circle cx="101" cy="24" r="4.8" />
+            <circle class="is-hot" cx="122" cy="24" r="4.8" />
+            <circle class="is-hot" cx="122" cy="49" r="4.8" />
+            <circle class="is-hot" cx="146" cy="49" r="4.8" />
+            <circle class="is-hot" cx="146" cy="64" r="4.8" />
+            <circle class="is-hot" cx="161" cy="73" r="4.8" />
+            <circle cx="176" cy="24" r="4.8" />
+            <circle cx="176" cy="73" r="4.8" />
+          </g>
+        </svg>
+        <small class="evidence-mainline">{content.ui.mainFlow}</small>
+      </article>
+
+      <MascotVisual alt={content.ui.mascotAlt} />
+
+      <div class="evidence-path">
+        <Icon name="search" />
+        <div>
+          <strong>{content.hero.cards[4]?.title}：</strong>
+          <span class="typing-path" data-type-text={visual.evidencePath}>{visual.evidencePath}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

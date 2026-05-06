@@ -1,0 +1,41 @@
+---
+import BrandIcon from '@/components/BrandIcon.astro';
+import CodeCommand from '@/components/CodeCommand.astro';
+import Icon from '@/components/Icon.astro';
+import type { LandingContent } from '@/data/types';
+
+interface Props {
+  content: LandingContent;
+}
+
+const { content } = Astro.props;
+---
+<section class="final-cta reveal-section" id="download">
+  <div class="container cta-shell" data-reveal>
+    <div class="cta-copy">
+      <h2>{content.finalCta.title}</h2>
+      <p>{content.finalCta.text}</p>
+      <div class="hero-cta-row">
+        <button
+          class="btn btn-primary"
+          type="button"
+          data-command-trigger={content.finalCta.command}
+          data-copying={content.ui.copying}
+          data-copied={content.ui.copied}
+          data-copy-failed={content.ui.copyFailed}
+        >
+          <Icon name="download" />
+          {content.finalCta.primary.label}
+        </button>
+        <a class="btn btn-subtle" href={content.finalCta.secondary.href} target={content.finalCta.secondary.external ? '_blank' : undefined} rel={content.finalCta.secondary.external ? 'noreferrer' : undefined}>
+          <BrandIcon name="github" />
+          {content.finalCta.secondary.label}
+        </a>
+      </div>
+      <CodeCommand command={content.finalCta.command} label={content.ui.cliLabel} ui={content.ui} />
+    </div>
+    <div class="cta-mascot" aria-hidden="true">
+      <img class="cta-mascot-image" src="/assets/mascot-transparent.png" alt="" width="891" height="1047" loading="eager" decoding="sync" />
+    </div>
+  </div>
+</section>

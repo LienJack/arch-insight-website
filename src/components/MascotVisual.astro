@@ -1,0 +1,10 @@
+---
+interface Props {
+  alt: string;
+}
+
+const { alt } = Astro.props;
+---
+<div class="mascot-wrap">
+  <img class="mascot-image" src="/assets/mascot-transparent.png" alt={alt} width="891" height="1047" loading="eager" />
+</div>

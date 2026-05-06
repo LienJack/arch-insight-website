@@ -1,0 +1,28 @@
+---
+import FlowComparison from '@/components/FlowComparison.astro';
+import Icon from '@/components/Icon.astro';
+import type { LandingContent } from '@/data/types';
+
+interface Props {
+  content: LandingContent;
+}
+
+const { content } = Astro.props;
+const methodIcons = ['intake', 'funnel', 'bulb', 'search', 'tradeoff'] as const;
+---
+<section class="method reveal-section" id="method">
+  <div class="container method-shell" data-reveal>
+    <h2>{content.method.title}</h2>
+    <p class="method-subtitle">{content.method.subtitle}</p>
+    <div class="method-grid" data-stagger>
+      {content.method.items.map((item, index) => (
+        <article class="method-card" data-reveal style={`--i: ${index}`}>
+          <Icon name={methodIcons[index] ?? 'intake'} />
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+    <FlowComparison noiseLabel={content.method.noiseLabel} signalLabel={content.method.signalLabel} />
+  </div>
+</section>

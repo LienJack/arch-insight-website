@@ -1,0 +1,45 @@
+---
+import BrandIcon from '@/components/BrandIcon.astro';
+import Icon from '@/components/Icon.astro';
+import type { LandingContent } from '@/data/types';
+
+interface Props {
+  content: LandingContent;
+}
+
+const { content } = Astro.props;
+
+const platformIcons = {
+  Codex: 'openai',
+  'Claude Code': 'claude',
+  Gemini: 'gemini',
+  Pi: 'pi',
+  Kiro: 'kiro',
+  Cursor: 'cursor'
+} as const;
+
+const lucidePlatformIcons = {
+  OpenCode: 'opencode'
+} as const;
+---
+<section class="platform">
+  <div class="container">
+    <h2>{content.platform.title}</h2>
+    <ul class="badge-row" aria-label={content.ui.platformAria}>
+      {content.platform.items.map((item) => (
+        <li>
+          <span class="platform-icon" data-platform={item.name} aria-hidden="true">
+            {
+              item.name in platformIcons ? (
+                <BrandIcon name={platformIcons[item.name as keyof typeof platformIcons]} />
+              ) : (
+                <Icon name={lucidePlatformIcons[item.name as keyof typeof lucidePlatformIcons] ?? 'terminal'} />
+              )
+            }
+          </span>
+          {item.name}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

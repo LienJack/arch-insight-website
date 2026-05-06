@@ -1,0 +1,117 @@
+---
+import {
+  BadgeCheck,
+  BookOpen,
+  Bot,
+  Boxes,
+  CodeXml,
+  Coins,
+  Command,
+  Compass,
+  Copy,
+  Download,
+  FileText,
+  Funnel,
+  Hexagon,
+  Lightbulb,
+  Map,
+  MessageCircleCode,
+  Network,
+  PackageOpen,
+  PenLine,
+  Pi,
+  Radar,
+  RefreshCw,
+  Route,
+  Scale,
+  ScanLine,
+  ScrollText,
+  Search,
+  Send,
+  Sparkles,
+  SquareCode,
+  SquareTerminal,
+  Star,
+  Terminal
+} from '@lucide/astro';
+
+interface Props {
+  name:
+    | 'token'
+    | 'repeat'
+    | 'depth'
+    | 'style'
+    | 'guide'
+    | 'report'
+    | 'article'
+    | 'overview'
+    | 'download'
+    | 'github'
+    | 'docs'
+    | 'tradeoff'
+    | 'search'
+    | 'intake'
+    | 'funnel'
+    | 'bulb'
+    | 'evidence'
+    | 'star'
+    | 'copy'
+    | 'check'
+    | 'codex'
+    | 'claude'
+    | 'gemini'
+    | 'opencode'
+    | 'pi'
+    | 'kiro'
+    | 'cursor'
+    | 'terminal'
+    | 'command'
+    | 'package'
+    | 'scan'
+    | 'boxes'
+    | 'messageCode'
+    | 'squareTerminal';
+}
+
+const { name } = Astro.props;
+
+const iconByName = {
+  token: Coins,
+  repeat: RefreshCw,
+  depth: Network,
+  style: PenLine,
+  guide: Compass,
+  report: FileText,
+  article: ScrollText,
+  overview: Map,
+  download: Download,
+  github: CodeXml,
+  docs: BookOpen,
+  tradeoff: Scale,
+  search: Search,
+  intake: Radar,
+  funnel: Funnel,
+  bulb: Lightbulb,
+  evidence: Route,
+  star: Star,
+  copy: Copy,
+  check: BadgeCheck,
+  codex: Bot,
+  claude: Sparkles,
+  gemini: Sparkles,
+  opencode: SquareCode,
+  pi: Pi,
+  kiro: Hexagon,
+  cursor: Send,
+  terminal: Terminal,
+  command: Command,
+  package: PackageOpen,
+  scan: ScanLine,
+  boxes: Boxes,
+  messageCode: MessageCircleCode,
+  squareTerminal: SquareTerminal
+} as const;
+
+const LucideIcon = iconByName[name];
+---
+<LucideIcon class={`icon icon-${name}`} aria-hidden="true" focusable="false" />

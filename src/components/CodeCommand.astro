@@ -1,0 +1,71 @@
+---
+import Icon from '@/components/Icon.astro';
+import type { LandingContent } from '@/data/types';
+
+type CommandUi = LandingContent['ui'];
+
+interface Props {
+  command: string;
+  label: string;
+  ui: CommandUi;
+}
+
+const { command, label, ui } = Astro.props;
+---
+<div
+  class="command-box"
+  data-command={command}
+  data-copying={ui.copying}
+  data-copied={ui.copied}
+  data-copy-failed={ui.copyFailed}
+>
+  <p>{label}</p>
+  <code>{command}</code>
+  <button type="button" data-copy aria-label={ui.copy}>
+    <Icon name="copy" />
+    <span>{ui.copy}</span>
+  </button>
+  <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
+</div>
+
+<script>
+  const commandBoxes = document.querySelectorAll('[data-command]');
+
+  commandBoxes.forEach((box) => {
+    if (!(box instanceof HTMLElement)) {
+      return;
+    }
+
+    const button = box.querySelector('[data-copy]');
+    const status = box.querySelector('[data-copy-status]');
+    const value = box.dataset.command;
+    const copyingText = box.dataset.copying ?? 'Copying...';
+    const copiedText = box.dataset.copied ?? 'Copied.';
+    const copyFailedText = box.dataset.copyFailed ?? 'Copy failed.';
+
+    if (!(button instanceof HTMLButtonElement) || !(status instanceof HTMLElement) || !value) {
+      return;
+    }
+
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+      status.textContent = copyingText;
+
+      try {
+        await window.writeArchInsightClipboard(value);
+        status.textContent = copiedText;
+        window.showArchInsightCopyToast(copiedText);
+      } catch {
+        status.textContent = copyFailedText;
+        window.showArchInsightCopyToast(copyFailedText);
+      }
+
+      setTimeout(() => {
+        status.textContent = '';
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+      }, 1400);
+    });
+  });
+</script>

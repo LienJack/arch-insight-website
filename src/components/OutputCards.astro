@@ -1,0 +1,26 @@
+---
+import Icon from '@/components/Icon.astro';
+import type { LandingContent } from '@/data/types';
+
+interface Props {
+  content: LandingContent;
+}
+
+const { content } = Astro.props;
+const iconMap = ['report', 'article', 'overview'] as const;
+---
+<section class="output reveal-section" id="output">
+  <div class="container">
+    <h2 data-reveal>{content.output.title}</h2>
+    <div class="output-grid" data-stagger>
+      {content.output.items.map((item, index) => (
+        <a href={item.href} class="output-card" data-reveal style={`--i: ${index}`}>
+          <Icon name={iconMap[index] ?? 'report'} />
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+          <span class="learn-more">{content.ui.learnMore}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,89 @@
+---
+import LanguageSwitcher from '@/components/LanguageSwitcher.astro';
+import BrandIcon from '@/components/BrandIcon.astro';
+import type { LandingContent } from '@/data/types';
+import type { Locale } from '@/i18n/config';
+
+interface Props {
+  content: LandingContent;
+  locale: Locale;
+}
+
+const { content, locale } = Astro.props;
+---
+<header class="site-header" id="top">
+  <div class="container nav-shell">
+    <a class="brand" href={`/${locale}/`}>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <path d="M16.8 16.8l4 4"></path>
+        </svg>
+      </span>
+      <span>{content.brand.product}</span>
+    </a>
+
+    <button class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="header-nav">
+      {content.ui.menu}
+    </button>
+
+    <div class="header-actions" id="header-nav" data-menu>
+      <nav aria-label={content.ui.primaryNav}>
+        <ul>
+          {content.nav.links.map((link) => (
+            <li>
+              <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noreferrer' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <LanguageSwitcher current={locale} label={content.ui.languageSwitcher} />
+
+      <a
+        class="star-cta"
+        href={content.nav.starCta.href}
+        target={content.nav.starCta.external ? '_blank' : undefined}
+        rel={content.nav.starCta.external ? 'noreferrer' : undefined}
+      >
+        <BrandIcon name="github" />
+        {content.nav.starCta.label}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const menu = document.querySelector('[data-menu]');
+
+  if (toggle instanceof HTMLButtonElement && menu instanceof HTMLElement) {
+    const closeMenu = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      menu.classList.remove('is-open');
+    };
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      menu.classList.toggle('is-open', !expanded);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Node)) {
+        return;
+      }
+      if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeMenu();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,40 @@
+---
+import { siClaude, siCursor, siGithub, siGooglegemini, siOpenaigym, siPerplexity } from 'simple-icons';
+
+interface Props {
+  name:
+    | 'github'
+    | 'openai'
+    | 'claude'
+    | 'gemini'
+    | 'pi'
+    | 'kiro'
+    | 'cursor';
+}
+
+const { name } = Astro.props;
+
+const iconByName = {
+  github: siGithub,
+  openai: siOpenaigym,
+  claude: siClaude,
+  gemini: siGooglegemini,
+  pi: siPerplexity,
+  cursor: siCursor
+} as const;
+
+const icon = iconByName[name as keyof typeof iconByName];
+---
+{
+  name === 'kiro' ? (
+    <svg class="brand-icon brand-icon-kiro" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 2.4 20.3 7.2v9.6L12 21.6 3.7 16.8V7.2L12 2.4Z" />
+      <path d="M12 5.25 17.84 8.62v6.76L12 18.75l-5.84-3.37V8.62L12 5.25Z" />
+      <path d="M12 8.22 15.25 10.1v3.8L12 15.78 8.75 13.9v-3.8L12 8.22Z" />
+    </svg>
+  ) : icon ? (
+    <svg class={`brand-icon brand-icon-${name}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d={icon.path} />
+    </svg>
+  ) : null
+}

@@ -1,0 +1,51 @@
+---
+interface Props {
+  noiseLabel: string;
+  signalLabel: string;
+}
+
+const { noiseLabel, signalLabel } = Astro.props;
+---
+<div class="flow" data-reveal>
+  <div class="flow-box noise" aria-label={noiseLabel}>
+    <p>{noiseLabel}</p>
+    <svg class="tree-diagram" viewBox="0 0 260 190" aria-hidden="true" focusable="false">
+      <g class="tree-lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="draw-line folder" d="M30 27h18l6 6h16v15H30z" />
+        <path class="draw-line trunk" d="M42 48v130" />
+        <path class="draw-line branch" d="M42 72h28" />
+        <path class="draw-line folder" d="M70 64h16l5 5h14v13H70z" />
+        <path class="draw-line branch" d="M42 104h28" />
+        <path class="draw-line folder" d="M70 96h16l5 5h14v13H70z" />
+        <path class="draw-line trunk" d="M88 114v50" />
+        <path class="draw-line branch" d="M88 132h34" />
+        <path class="draw-line branch" d="M88 154h34" />
+        <path class="draw-line branch" d="M42 166h28" />
+        <path class="draw-line folder" d="M70 158h16l5 5h14v13H70z" />
+      </g>
+      <g class="tree-text">
+        <text x="82" y="42">src</text>
+        <text x="116" y="79">core</text>
+        <text x="116" y="111">services</text>
+        <text x="134" y="139">orders.ts</text>
+        <text x="134" y="161">payments.ts</text>
+        <text x="38" y="186">...</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="flow-arrow" aria-hidden="true"></div>
+
+  <div class="flow-box signal" aria-label={signalLabel}>
+    <p>{signalLabel}</p>
+    <div class="signal-path" aria-hidden="true">
+      <span>入口（HTTP）</span>
+      <i></i>
+      <span>订单服务</span>
+      <i></i>
+      <span>支付服务</span>
+      <i></i>
+      <span>事件总线</span>
+    </div>
+  </div>
+</div>
