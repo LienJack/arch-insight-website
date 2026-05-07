@@ -442,14 +442,16 @@ h3 {
   min-height: 616px;
   position: relative;
   perspective: 1200px;
+  isolation: isolate;
 }
 
 .mascot-wrap {
   width: min(430px, 76%);
-  margin: 48px auto 0;
+  margin: 38px auto 0;
   transform-origin: 50% 70%;
   position: relative;
-  z-index: 1;
+  z-index: 4;
+  pointer-events: none;
 }
 
 .mascot-wrap img {
@@ -514,16 +516,18 @@ h3 {
 }
 
 .card-core {
-  left: -6px;
-  top: 6px;
+  left: -20px;
+  top: 4px;
   width: 232px;
   animation: cardDriftA 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 .card-report {
-  right: 0;
-  top: 2px;
-  width: 224px;
+  right: -78px;
+  top: 8px;
+  width: 270px;
+  min-height: 206px;
+  padding-left: 80px;
   animation: cardDriftB 8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
@@ -554,16 +558,17 @@ h3 {
 }
 
 .card-tradeoff {
-  left: -10px;
-  top: 304px;
+  left: -44px;
+  top: 292px;
   width: 154px;
   animation: cardDriftB 7.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 .card-evidence {
-  right: -2px;
-  top: 304px;
-  width: 224px;
+  right: -96px;
+  top: 294px;
+  width: 244px;
+  padding-left: 32px;
   animation: cardDriftA 7.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
@@ -686,8 +691,17 @@ section h2 {
 .problem {
   background: transparent;
   margin-top: 0;
-  padding-top: 104px;
+  padding-top: 158px;
   scroll-margin-top: 112px;
+}
+
+.problem h2.late-reveal {
+  transform: translate3d(0, 52px, 0);
+  transition-delay: 180ms;
+}
+
+.problem h2.late-reveal.is-visible {
+  transform: translate3d(0, 0, 0);
 }
 
 .problem h2,
@@ -1025,11 +1039,12 @@ section h2 {
   color: #1c1815;
 }
 
+.platform-icon[data-platform='Kiro'] {
+  color: #9046ff;
+}
+
 .platform-icon[data-platform='Kiro'] .brand-icon {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linejoin: round;
+  border-radius: 4px;
 }
 
 .badge-row li:hover {
@@ -1226,25 +1241,25 @@ section h2 {
   }
 
   .card-core {
-    left: 8%;
+    left: 2%;
     top: 4px;
     width: 220px;
   }
 
   .card-report {
-    right: 8%;
+    right: 2%;
     top: 4px;
     width: 220px;
   }
 
   .card-tradeoff {
-    left: 10%;
+    left: 4%;
     top: 270px;
     width: 162px;
   }
 
   .card-evidence {
-    right: 8%;
+    right: 2%;
     top: 276px;
     width: 220px;
   }
@@ -1285,7 +1300,7 @@ section h2 {
     border-radius: 10px;
     min-height: 54px;
     padding: 8px 10px;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
@@ -1325,10 +1340,13 @@ section h2 {
   .header-actions {
     flex: 0 0 100%;
     width: 100%;
+    order: 3;
     display: none;
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
   }
 
   .header-actions.is-open {
@@ -1349,6 +1367,10 @@ section h2 {
     padding-inline: 10px;
     font-size: 15px;
     height: 38px;
+  }
+
+  .star-cta {
+    width: 100%;
   }
 
   .hero {
@@ -1447,14 +1469,7 @@ section h2 {
   }
 
   .floating-card {
-    position: static;
-    width: auto;
-    font-size: 14px;
-    animation: none;
-  }
-
-  .floating-card h3 {
-    font-size: 18px;
+    display: none;
   }
 
   .evidence-path {
